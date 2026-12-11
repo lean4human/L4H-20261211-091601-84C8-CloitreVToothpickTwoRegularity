@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-091601-84C8-CloitreVToothpickTwoRegularity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a(n)$ be the total number of pieces after $n$ rounds of the V-toothpick growth described below, with $a(0)=0$. Is the integer sequence $a$ two-regular in the sense of Allouche and Shallit?\n\nMore explicitly, does there exist a finite family of integer sequences such that every binary subsequence of $a$ is an integer linear combination of that same family?\n$$\n\\begin{gathered}\n\\exists m\\in\\mathbb{N},\\quad \\exists g_1,\\ldots,g_m:\\mathbb{N}\\to\\mathbb{Z},\\\\\n\\forall e,r\\in\\mathbb{N}\\text{ with }r<2^e,\\quad\n\\exists (c_1,\\ldots,c_m)\\in\\mathbb{Z}^m,\\quad\n\\forall n\\in\\mathbb{N},\\\\\na(2^e n+r)=\\sum_{i=1}^m c_i g_i(n).\n\\end{gathered}\n$$\nThe family is chosen once. The coefficients may depend on $e$ and $r$ and must work for every $n$ in the subsequence.",
+          "title": "Is Cloitre’s V-toothpick sequence two-regular?",
+          "value": "This asks whether one finite family of integer sequences generates all binary subsequences of the global V-toothpick count. A positive answer would provide a finite algebraic description of the count across all binary scales and residues."
+        },
+        "zh": {
+          "statement": "令 $a(n)$ 为按下述 V 形牙签生长规则进行 $n$ 轮后的牙签总数，并令 $a(0)=0$。整数序列 $a$ 是否在 Allouche 和 Shallit 的意义下二正则？\n\n具体而言，是否存在一族有限的整数序列，使 $a$ 的每个二进制子序列都是这同一族序列的整数线性组合？\n$$\n\\begin{gathered}\n\\exists m\\in\\mathbb{N},\\quad \\exists g_1,\\ldots,g_m:\\mathbb{N}\\to\\mathbb{Z},\\\\\n\\forall e,r\\in\\mathbb{N},\\ r<2^e\\ \\Longrightarrow\\\n\\exists (c_1,\\ldots,c_m)\\in\\mathbb{Z}^m,\\quad\n\\forall n\\in\\mathbb{N},\\\\\na(2^e n+r)=\\sum_{i=1}^m c_i g_i(n).\n\\end{gathered}\n$$\n这族生成序列只选一次。系数可以随 $e$ 和 $r$ 改变，并且同一组系数必须对该子序列的每个 $n$ 都成立。",
+          "title": "Cloitre 的 V 形牙签序列是否二正则？",
+          "value": "本题询问能否由同一有限族整数序列生成 V 形牙签总计数序列的所有二进制子序列。若答案为是，就能用有限的代数数据统一描述所有二进制尺度和余数下的计数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Benoît Cloitre"
+        ],
+        "locator": "Section Nine, page thirty, the question beginning “Another question is whether all subsequences”. The count is defined in Section One, subsection One, and modeled in Section Two, subsection One, and at the start of Section Three, subsection Two.",
+        "path": "README.md",
+        "prior_credit": "Benoît Cloitre posed this question for the V-toothpick sequence introduced by Omar E. Pol. Jean-Paul Allouche and Jeffrey Shallit introduced the general notion of regular sequences cited by Cloitre.",
+        "revision": "913e34247434ec03a7fe256f5530db9fe5bf70b7",
+        "sha256": "d26634c1f2d4c0e95403a7eca1857e1ed3c040c673f1b97f9aa8f98105a7540e"
+      },
+      "state": "preparing",
+      "target_digest": "d13f37c5c237a4a7a588a989f936278848b8df31e53468033544483feb80c42f"
+    }
+  }
 }
