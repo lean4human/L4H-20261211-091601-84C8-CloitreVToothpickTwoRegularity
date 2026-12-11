@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Use $\\mathbb{N}=\\{0,1,2,\\ldots\\}$. The whole honeycomb graph has vertices $A(x,y)$ and $B(x,y)$ for $x,y\\in\\mathbb{Z}$. The neighbors of $A(x,y)$ are $B(x,y)$, $B(x-1,y)$, and $B(x,y-1)$. The neighbors of $B(x,y)$ are $A(x,y)$, $A(x+1,y)$, and $A(x,y+1)$.",
+      "id": "whole-honeycomb",
+      "lean_fragment": "  let neighbors : (Bool × ℤ × ℤ) → Finset (Bool × ℤ × ℤ) := fun v =>\n    let x := v.2.1\n    let y := v.2.2\n    if v.1 = true then\n      {(false, x, y), (false, x + 1, y), (false, x, y + 1)}\n    else\n      {(true, x, y), (true, x - 1, y), (true, x, y - 1)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At time zero only the seed $A(0,0)$ is born. The seed sends proposals only to $B(0,0)$ and $B(-1,0)$. At each later step, vertices just born send proposals to all their neighbors simultaneously. A previously untouched vertex is born on its first receipt of exactly one proposal and is blocked on its first receipt of two or more. Once born or blocked it ignores all later proposals, and blocked vertices never send proposals.",
+      "id": "seed-and-first-touch",
+      "lean_fragment": "  let seed : Bool × ℤ × ℤ := (false, 0, 0)\n  let initial : Finset (Bool × ℤ × ℤ) := {seed}\n  let neighbors : (Bool × ℤ × ℤ) → Finset (Bool × ℤ × ℤ) := fun v =>\n    let x := v.2.1\n    let y := v.2.2\n    if v.1 = true then\n      {(false, x, y), (false, x + 1, y), (false, x, y + 1)}\n    else\n      {(true, x, y), (true, x - 1, y), (true, x, y - 1)}\n  let growth : ℕ → Finset (Bool × ℤ × ℤ) × Finset (Bool × ℤ × ℤ) :=\n    Nat.rec (motive := fun _ => Finset (Bool × ℤ × ℤ) × Finset (Bool × ℤ × ℤ))\n      (initial, initial) (fun time state =>\n        let proposals : (Bool × ℤ × ℤ) → Finset (Bool × ℤ × ℤ) := fun v =>\n          if time = 0 then {(true, 0, 0), (true, -1, 0)} else neighbors v\n        let reached := state.1.biUnion proposals\n        let fresh := reached.filter (fun v => v ∉ state.2)\n        let born := fresh.filter (fun v =>\n          (state.1.filter (fun u => v ∈ proposals u)).card = 1)\n        (born, state.2 ∪ reached))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Round $t+1$ counts the vertices born at time $t$. Thus $a(n)$ is the sum of the birth counts at times $0$ through $n-1$, with the empty sum at $n=0$.",
+      "id": "global-cumulative-count",
+      "lean_fragment": "  let count : ℕ → ℤ := fun n =>\n    Finset.sum (Finset.range n) (fun time => ((growth time).1.card : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "More explicitly, does there exist a finite family of integer sequences such that every binary subsequence of $a$ is an integer linear combination of that same family?\n$$\n\\begin{gathered}\n\\exists m\\in\\mathbb{N},\\quad \\exists g_1,\\ldots,g_m:\\mathbb{N}\\to\\mathbb{Z},\\\\\n\\forall e,r\\in\\mathbb{N}\\text{ with }r<2^e,\\quad\n\\exists (c_1,\\ldots,c_m)\\in\\mathbb{Z}^m,\\quad\n\\forall n\\in\\mathbb{N},\\\\\na(2^e n+r)=\\sum_{i=1}^m c_i g_i(n).\n\\end{gathered}\n$$\nThe family is chosen once. The coefficients may depend on $e$ and $r$ and must work for every $n$ in the subsequence.",
+      "id": "all-binary-subsequences",
+      "lean_fragment": "  ∃ m : ℕ, ∃ generators : Fin m → ℕ → ℤ,\n    ∀ e r : ℕ, r < 2 ^ e → ∃ coefficients : Fin m → ℤ, ∀ n : ℕ,\n      count (2 ^ e * n + r) =\n        Finset.sum Finset.univ (fun i => coefficients i * generators i n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-913e34247434ec03a7fe256f5530db9fe5bf70b7",
+  "reading": {
+    "en": {
+      "contribution": "This target states the finite generation question for the full synchronous honeycomb growth, including the original sequence and the first term of every binary subsequence.",
+      "credit": "Benoît Cloitre posed the question. Omar E. Pol introduced the V-toothpick sequence. Jean-Paul Allouche and Jeffrey Shallit introduced the general notion of regular sequences cited by Cloitre.",
+      "motivation": "Cloitre asks whether the cumulative V-toothpick count across all binary scales can be recovered from a single finite family of integer sequences.",
+      "statement": "Let $a(n)$ be the total number of pieces after $n$ rounds of the V-toothpick growth described below, with $a(0)=0$. Is the integer sequence $a$ two-regular in the sense of Allouche and Shallit?\n\nMore explicitly, does there exist a finite family of integer sequences such that every binary subsequence of $a$ is an integer linear combination of that same family?\n$$\n\\begin{gathered}\n\\exists m\\in\\mathbb{N},\\quad \\exists g_1,\\ldots,g_m:\\mathbb{N}\\to\\mathbb{Z},\\\\\n\\forall e,r\\in\\mathbb{N}\\text{ with }r<2^e,\\quad\n\\exists (c_1,\\ldots,c_m)\\in\\mathbb{Z}^m,\\quad\n\\forall n\\in\\mathbb{N},\\\\\na(2^e n+r)=\\sum_{i=1}^m c_i g_i(n).\n\\end{gathered}\n$$\nThe family is chosen once. The coefficients may depend on $e$ and $r$ and must work for every $n$ in the subsequence.",
+      "title": "Is Cloitre’s V-toothpick sequence two-regular?"
+    },
+    "zh": {
+      "contribution": "本目标依据全蜂窝图的同步生长定义累计计数，形式化每个二进制子序列的整数线性生成问题，涵盖原序列和各子序列的首项。",
+      "credit": "Benoît Cloitre 提出此问，Omar E. Pol 引入 V 形牙签序列，Jean-Paul Allouche 和 Jeffrey Shallit 提出了 Cloitre 所引的一般正则序列概念。",
+      "motivation": "Cloitre 询问 V 形牙签的总计数能否在所有二进制尺度下统一由同一有限族整数序列描述。",
+      "statement": "令 $a(n)$ 为按下述 V 形牙签生长规则进行 $n$ 轮后的牙签总数，并令 $a(0)=0$。整数序列 $a$ 是否在 Allouche 和 Shallit 的意义下二正则？\n\n具体而言，是否存在一族有限的整数序列，使 $a$ 的每个二进制子序列都是这同一族序列的整数线性组合？\n$$\n\\begin{gathered}\n\\exists m\\in\\mathbb{N},\\quad \\exists g_1,\\ldots,g_m:\\mathbb{N}\\to\\mathbb{Z},\\\\\n\\forall e,r\\in\\mathbb{N},\\ r<2^e\\ \\Longrightarrow\\\n\\exists (c_1,\\ldots,c_m)\\in\\mathbb{Z}^m,\\quad\n\\forall n\\in\\mathbb{N},\\\\\na(2^e n+r)=\\sum_{i=1}^m c_i g_i(n).\n\\end{gathered}\n$$\n这族生成序列只选一次。系数可以随 $e$ 和 $r$ 改变，并且同一组系数必须对该子序列的每个 $n$ 都成立。",
+      "title": "Cloitre 的 V 形牙签序列是否二正则？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-091601-84C8-CloitreVToothpickTwoRegularity",
+  "review_scope": {
+    "boundary_cases": "An empty range gives the initial total of zero. A zero exponent forces a zero residue and yields the original sequence. Every subsequence tests its term at index zero.",
+    "correspondence": {
+      "conclusion": "A single finite family of integer sequences would generate every eligible subsequence using integer coefficients that are fixed throughout that subsequence.",
+      "correspondence": "The finite sets implement the current birth frontier and the set of all previously touched vertices. Summing frontier cardinalities constructs the count used by the final quantified equality.",
+      "definitions": "Section One defines the total count. Section Two specifies the signed integer coordinates, adjacency and synchronous first-touch process. Section Three fixes the seed orientation.",
+      "hypotheses": "The growth starts from the stated single seed on the whole honeycomb. Each subsequence has a nonnegative exponent and a nonnegative residue strictly below its power of two.",
+      "reviewer": "site-review-WibVdzTchBPgiEezo9Tkp-d97XReqqx3Cy65gVKiomw",
+      "scope": "The source explicitly poses this question separately from the fixed recurrence and direct-cone questions. The source discusses the vanishing of kernel prefix corrections in an earlier paragraph.",
+      "source_statement": "Section Nine on printed page thirty asks whether all binary subsequences of the global cumulative count are integer linear combinations of finitely many fixed integer sequences."
+    },
+    "dependencies": "The source uses Cloitre’s full-lattice counting model and cites Allouche and Shallit for regular sequences. The target uses Mathlib finite sets and natural recursion.",
+    "domains": "The lattice coordinates and all coefficients are integers. The round count, the binary exponent, the residue and the subsequence index are natural numbers starting at zero.",
+    "nonvacuity": "The chosen seed has two distinct untouched destinations, and the cumulative count is one after its first round. An empty family therefore cannot settle the generation condition.",
+    "preparer": "site-publication-913e34247434ec03a7fe256f5530db9fe5bf70b7",
+    "reviewer": "site-review-WibVdzTchBPgiEezo9Tkp-d97XReqqx3Cy65gVKiomw",
+    "source_sha256": "d26634c1f2d4c0e95403a7eca1857e1ed3c040c673f1b97f9aa8f98105a7540e",
+    "target_digest": "d13f37c5c237a4a7a588a989f936278848b8df31e53468033544483feb80c42f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Benoît Cloitre"
+    ],
+    "locator": "Section Nine, page thirty, the question beginning “Another question is whether all subsequences”. The count is defined in Section One, subsection One, and modeled in Section Two, subsection One, and at the start of Section Three, subsection Two.",
+    "path": "README.md",
+    "prior_credit": "Benoît Cloitre posed this question for the V-toothpick sequence introduced by Omar E. Pol. Jean-Paul Allouche and Jeffrey Shallit introduced the general notion of regular sequences cited by Cloitre.",
+    "revision": "913e34247434ec03a7fe256f5530db9fe5bf70b7",
+    "sha256": "d26634c1f2d4c0e95403a7eca1857e1ed3c040c673f1b97f9aa8f98105a7540e"
+  },
+  "source_digest": "d26634c1f2d4c0e95403a7eca1857e1ed3c040c673f1b97f9aa8f98105a7540e",
+  "sources": {
+    "README.md": {
+      "sha256": "d26634c1f2d4c0e95403a7eca1857e1ed3c040c673f1b97f9aa8f98105a7540e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let seed : Bool × ℤ × ℤ := (false, 0, 0)\n  let initial : Finset (Bool × ℤ × ℤ) := {seed}\n  let neighbors : (Bool × ℤ × ℤ) → Finset (Bool × ℤ × ℤ) := fun v =>\n    let x := v.2.1\n    let y := v.2.2\n    if v.1 = true then\n      {(false, x, y), (false, x + 1, y), (false, x, y + 1)}\n    else\n      {(true, x, y), (true, x - 1, y), (true, x, y - 1)}\n  let growth : ℕ → Finset (Bool × ℤ × ℤ) × Finset (Bool × ℤ × ℤ) :=\n    Nat.rec (motive := fun _ => Finset (Bool × ℤ × ℤ) × Finset (Bool × ℤ × ℤ))\n      (initial, initial) (fun time state =>\n        let proposals : (Bool × ℤ × ℤ) → Finset (Bool × ℤ × ℤ) := fun v =>\n          if time = 0 then {(true, 0, 0), (true, -1, 0)} else neighbors v\n        let reached := state.1.biUnion proposals\n        let fresh := reached.filter (fun v => v ∉ state.2)\n        let born := fresh.filter (fun v =>\n          (state.1.filter (fun u => v ∈ proposals u)).card = 1)\n        (born, state.2 ∪ reached))\n  let count : ℕ → ℤ := fun n =>\n    Finset.sum (Finset.range n) (fun time => ((growth time).1.card : ℤ))\n  ∃ m : ℕ, ∃ generators : Fin m → ℕ → ℤ,\n    ∀ e r : ℕ, r < 2 ^ e → ∃ coefficients : Fin m → ℤ, ∀ n : ℕ,\n      count (2 ^ e * n + r) =\n        Finset.sum Finset.univ (fun i => coefficients i * generators i n)\n",
+    "state": "preparing",
+    "target_digest": "d13f37c5c237a4a7a588a989f936278848b8df31e53468033544483feb80c42f"
+  },
+  "target_id": "proposition"
+}

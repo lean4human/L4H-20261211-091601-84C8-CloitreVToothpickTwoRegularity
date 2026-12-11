@@ -24,6 +24,30 @@
           "value": "本题询问能否由同一有限族整数序列生成 V 形牙签总计数序列的所有二进制子序列。若答案为是，就能用有限的代数数据统一描述所有二进制尺度和余数下的计数。"
         }
       },
+      "review": {
+        "boundary_cases": "An empty range gives the initial total of zero. A zero exponent forces a zero residue and yields the original sequence. Every subsequence tests its term at index zero.",
+        "correspondence": {
+          "conclusion": "A single finite family of integer sequences would generate every eligible subsequence using integer coefficients that are fixed throughout that subsequence.",
+          "correspondence": "The finite sets implement the current birth frontier and the set of all previously touched vertices. Summing frontier cardinalities constructs the count used by the final quantified equality.",
+          "definitions": "Section One defines the total count. Section Two specifies the signed integer coordinates, adjacency and synchronous first-touch process. Section Three fixes the seed orientation.",
+          "hypotheses": "The growth starts from the stated single seed on the whole honeycomb. Each subsequence has a nonnegative exponent and a nonnegative residue strictly below its power of two.",
+          "reviewer": "site-review-WibVdzTchBPgiEezo9Tkp-d97XReqqx3Cy65gVKiomw",
+          "scope": "The source explicitly poses this question separately from the fixed recurrence and direct-cone questions. The source discusses the vanishing of kernel prefix corrections in an earlier paragraph.",
+          "source_statement": "Section Nine on printed page thirty asks whether all binary subsequences of the global cumulative count are integer linear combinations of finitely many fixed integer sequences."
+        },
+        "dependencies": "The source uses Cloitre’s full-lattice counting model and cites Allouche and Shallit for regular sequences. The target uses Mathlib finite sets and natural recursion.",
+        "domains": "The lattice coordinates and all coefficients are integers. The round count, the binary exponent, the residue and the subsequence index are natural numbers starting at zero.",
+        "evidence": {
+          "audit_sha256": "d0f31bfdf08372c6c87c5c5cbffce496059c838d189b0ffaa73f78fe4ed7b4e2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "84cc97d15959227e21f994eabbc0bfae8b98d0bb886356149190ad5916196c68"
+        },
+        "nonvacuity": "The chosen seed has two distinct untouched destinations, and the cumulative count is one after its first round. An empty family therefore cannot settle the generation condition.",
+        "preparer": "site-publication-913e34247434ec03a7fe256f5530db9fe5bf70b7",
+        "reviewer": "site-review-WibVdzTchBPgiEezo9Tkp-d97XReqqx3Cy65gVKiomw",
+        "source_sha256": "d26634c1f2d4c0e95403a7eca1857e1ed3c040c673f1b97f9aa8f98105a7540e",
+        "target_digest": "d13f37c5c237a4a7a588a989f936278848b8df31e53468033544483feb80c42f"
+      },
       "source": {
         "authors": [
           "Benoît Cloitre"
@@ -34,7 +58,7 @@
         "revision": "913e34247434ec03a7fe256f5530db9fe5bf70b7",
         "sha256": "d26634c1f2d4c0e95403a7eca1857e1ed3c040c673f1b97f9aa8f98105a7540e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d13f37c5c237a4a7a588a989f936278848b8df31e53468033544483feb80c42f"
     }
   }

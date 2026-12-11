@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The coordinate pair can contain zero or negative integers. At the origin these offsets give the three graph neighbors before reselection for the seed step.",
+      "clause": "whole-honeycomb",
+      "conclusion": "For an A vertex the B neighbors use the unchanged pair and the two negative unit offsets. For a B vertex the A neighbors use the unchanged pair and the two positive unit offsets.",
+      "definitions": "The Boolean value false denotes the paper’s A vertices, and true denotes its B vertices. The second and third coordinates are integers.",
+      "dependencies": "The adjacency lists come from Section Two, subsection One, on printed pages four and five. The target implements them by finite sets.",
+      "hypotheses": "Section Two uses the whole integer-coordinate honeycomb for this process. There is no clipping of the displayed offsets or restriction to a finite cone.",
+      "nonvacuity": "Both vertex types exist at every integer coordinate pair. The three neighbors listed for each vertex are distinct.",
+      "quantifiers": "The adjacency formula is given for either color and for every ordered pair of integer coordinates, throughout the lattice.",
+      "scope_and_credit": "These coordinate conventions support Cloitre’s whole-lattice count for Pol’s V-toothpick construction. The target uses them to define the sequence under review.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The initial touched set includes the seed. Repeated proposals to touched vertices cannot create new births. An empty frontier produces an empty next frontier.",
+      "clause": "seed-and-first-touch",
+      "conclusion": "A fresh vertex enters the next frontier exactly when one current vertex proposes to it. The touched set also retains every vertex with several simultaneous proposals.",
+      "definitions": "The first finite set is the current birth frontier. The second consists of vertices already born or blocked. Reached records the simultaneous union of the current proposals.",
+      "dependencies": "Definition Three and Lemma Five specify the simultaneous dynamics. Section Three, subsection Two, fixes the two seed neighbors on printed page seven.",
+      "hypotheses": "The seed is A at the origin. Its only proposals are the two specified B vertices. Thereafter a newly born vertex proposes to each of its lattice neighbors.",
+      "nonvacuity": "The two seed destinations are distinct and initially untouched, so both enter the first new frontier. Later blocking is determined by local proposal multiplicity.",
+      "quantifiers": "The recurrence applies at every natural time, for all vertices reached by the current birth frontier. The initial singleton determines the time-zero case.",
+      "scope_and_credit": "Cloitre’s synchronous model implements Pol’s growth rule. The seed exception is confined to time zero, and the remaining graph is the full lattice.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero rounds the range is empty and the count is zero. At one round the only term is the singleton seed, giving one piece.",
+      "clause": "global-cumulative-count",
+      "conclusion": "The model birth count at a time equals the number of new pieces in the next global round. Taking the sum therefore gives the total number of pieces after the stated number of rounds.",
+      "definitions": "The integer-valued count sums the cardinalities of the birth frontiers. The frontier at time zero contains exactly the seed.",
+      "dependencies": "Section One, subsection One, defines the total count. Lemma Five on printed page five connects the model birth clock to global round counts.",
+      "hypotheses": "The birth frontiers come from the seed and the whole-lattice rule. Global round numbering starts at one, and the model clock starts at zero.",
+      "nonvacuity": "Each frontier is finite because the seed is a singleton and each vertex proposes to at most three neighbors. Every cumulative count is thus well defined.",
+      "quantifiers": "For each natural round count, every birth time from zero up to but excluding that round count contributes once.",
+      "scope_and_credit": "The sequence is the global cumulative V-toothpick count, which Cloitre discusses as Pol’s sequence. The paper separately names the sequence of round increments.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero exponent admits residue zero and includes the original sequence. Every subsequence includes index zero. The empty generator family would give a zero sum and fails on the original sequence at index one.",
+      "clause": "all-binary-subsequences",
+      "conclusion": "For every admissible pair, one integer linear combination of the common family equals the whole subsequence pointwise. The target states the existence asked about by Cloitre.",
+      "definitions": "The binary subsequence evaluates the global count at a power of two times the index plus the residue. Each generator is an integer-valued sequence on the natural numbers.",
+      "dependencies": "The final equality uses the global cumulative count and a finite integer sum over the chosen generators. It introduces no dependency on a kernel-prefix theorem.",
+      "hypotheses": "The exponent and residue are natural numbers and the residue is strictly less than the chosen power of two. This gives exactly the paper’s admissible pairs.",
+      "nonvacuity": "Every natural exponent admits residue zero, and the case with zero exponent and residue covers a count that equals one after the first round.",
+      "quantifiers": "One size and one family of generators are chosen before the scale and residue. Each admissible pair has one coefficient tuple chosen before the subsequence index.",
+      "scope_and_credit": "Benoît Cloitre asks this independent question in Section Nine. Jean-Paul Allouche and Jeffrey Shallit supply the general notion of regular sequences cited there.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "84cc97d15959227e21f994eabbc0bfae8b98d0bb886356149190ad5916196c68",
+  "repository": "lean4human/L4H-20261211-091601-84C8-CloitreVToothpickTwoRegularity",
+  "reviewer_operation": "site-review-WibVdzTchBPgiEezo9Tkp-d97XReqqx3Cy65gVKiomw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The question beginning “Another question” in Section Nine on printed page thirty specifies all binary subsequences, the admissible exponents and residues, and generation by one fixed finite family over the integers. The review checks the earlier definition of the cumulative count, the complete honeycomb adjacency, the first-touch growth, and the specified seed orientation. The two localized statements and the Lean target keep the same witnesses, domains, index range and equality. The neighboring questions and the archived prefix result have separate scope.",
+  "source_digest": "d26634c1f2d4c0e95403a7eca1857e1ed3c040c673f1b97f9aa8f98105a7540e",
+  "target_id": "proposition"
+}
